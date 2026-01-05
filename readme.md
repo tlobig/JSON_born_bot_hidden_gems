@@ -10,12 +10,12 @@ Sinnvoll um den eigenen Bot zu debuggen bei 1vs1 - natürlich bekommt man nur ex
 Beispielaufruf:
 
 ```batch
-ruby runner.rb  --seed 1234 --width 49 --height 24 --max_tps=0   ../json_born -- ../json_born/demo-stage2@0.1-1234.json.gz 0
+ruby runner.rb  --seed 1234 --width 49 --height 24 --max_tps=0   ../json_born -- ../json_born/test.json.gz 0
 ```
 
-Die Datei demo-stage2@0.1-1234.json.gz ist die Aufzeichnung auf der Stage-Seite für die Stage 2 Part 0.1
+Die Datei test.json.gz ist die demo-stage2@0.1-1234.json.gz, die Aufzeichnung auf der Stage-Seite für die Stage 2 Part 0.1
 
 optionale Parameter:
-erster Parameter: Der Pfad zu einer Aufzeichnung
+erster Parameter: Der Pfad zu einer Aufzeichnung, test.json.gz wenn man keinen Parameter angibt
 zweiter Parameter: Bot Index, 0 ist der erste Bot, 1 ist der zweite Bot - macht nur bei 1vs1-Replays Sinn
 
