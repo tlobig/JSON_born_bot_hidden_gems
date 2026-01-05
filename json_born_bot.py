@@ -28,7 +28,7 @@ def find_bot_pos(screen,bot_index):
     return [xpos,ypos],True
 
 def main(json_file,bot_index):
-    outfile = open("test.json","wb")
+    print(f"JSON Born replay bot, using file{json_file} and looking for bot {bot_index} (0 = 1st, 1 = 2nd)",file=stderr, flush=True)
     global standardfile
     global standardstage
 
@@ -41,14 +41,15 @@ def main(json_file,bot_index):
         with gzip.open(path.abspath(json_file),"rb") as gz_file:
             uncompressed = gz_file.read()
 
-    except:
+    except Exception as e:
+        print(f"Error while uncompressing:\n{e}",file=stderr, flush=True)
         uncompressed = "nogz?"
     if uncompressed == "nogz?":
         try:
             uncompressed = "".join(open(json_file,"r").readlines())
-        except:
+        except Exception as e:
             uncompressed = "nope"
-            print("cannot uncompress or read as text file, please check input. Bot will always WAIT",file=stderr, flush=True)
+            print("cannot uncompress or read as text file, please check input. Bot will always WAIT. Error:{e}",file=stderr, flush=True)
 
     bot_poses = []
 
@@ -78,7 +79,7 @@ def main(json_file,bot_index):
         if first_tick:
             config = data.get("config", {})
             stage_key = config.get("stage_key")
-            if json_file == standardfile and stage_key != "stage2@0.1":
+            if json_file == standardfile and stage_key != "stage-2@0.1":
                 print(f"Stage not matching for standardfile, should be {standardstage} but found {stage_key}",file=stderr, flush=True)
         if (tick + 1 < len(bot_poses)):
             if bot_poses[tick+1][0] != bot_poses[tick][0]:
@@ -100,6 +101,6 @@ if __name__ == "__main__":
     if len(argv) == 3:
         main(argv[1],argv[2])
     if len(argv) == 2:
-        main(argv[1],0)
+        main(argv[1],"0")
     else:
-        main("",0)
+        main("","0")
